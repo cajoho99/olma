@@ -1,9 +1,18 @@
-use crate::components::Hero;
+use crate::Route;
 use dioxus::prelude::*;
 
 #[component]
 pub fn Home() -> Element {
     rsx! {
-        Hero {}
+        div {
+            Link {
+                to: Route::Browse {  },
+                "Browse"
+            }
+            Link {
+                to: Route::MapView {  },
+                "Map Details"
+            }
+        }
     }
 }

@@ -5,9 +5,11 @@ use dioxus_material_icons::MaterialIconStylesheet;
 #[component]
 pub fn Root() -> Element {
     rsx! {
-        MaterialIconStylesheet {},
-        Header {}
+            MaterialIconStylesheet {},
+            Header {}
 
-        Outlet::<Route> {}
+            main {
+                Outlet::<Route> {}
+        }
     }
 }
