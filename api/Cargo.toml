@@ -1,0 +1,14 @@
+[package]
+name = "api"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+dioxus = { workspace = true, features = ["fullstack"] }
+serde = { workspace = true }
+sqlx = { version = "0.8.6", features = ["sqlite", "runtime-tokio", "migrate"], optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync"], optional = true }
+tracing = { version = "0.1", optional = true }
+
+[features]
+server = ["dioxus/server", "dep:sqlx", "dep:tokio", "dep:tracing"]

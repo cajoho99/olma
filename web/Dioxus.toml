@@ -1,0 +1,11 @@
+[application]
+asset_dir = "assets"
+
+[web.app]
+title = "olma"
+
+[web.resource.dev]
+script = []
+
+[web.watch]
+paths = ["src"]

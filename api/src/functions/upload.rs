@@ -1,5 +1,7 @@
+#[cfg(feature = "server")]
 use dioxus::prelude::*;
 
+#[cfg(feature = "server")]
 #[post("/api/upload_map")]
 pub async fn upload_map(image: String) -> Result<(), ServerFnError> {
     use std::io::Write;

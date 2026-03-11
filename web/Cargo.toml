@@ -1,0 +1,16 @@
+[package]
+name = "web"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+api = { workspace = true }
+dioxus = { workspace = true, features = ["fullstack", "router"] }
+serde = { workspace = true }
+dioxus-material-icons = "4.0.1"
+tracing = { version = "0.1", optional = true }
+
+[features]
+default = ["web"]
+web = ["dioxus/web"]
+server = ["dioxus/server", "dep:tracing", "api/server"]

@@ -1,4 +1,6 @@
+#[cfg(feature = "server")]
 use dioxus::prelude::ServerFnError;
+#[cfg(feature = "server")]
 use sqlx::{
     sqlite::{SqliteConnectOptions, SqlitePoolOptions},
     SqlitePool,
@@ -40,7 +42,7 @@ pub async fn init_pool(db_url: &str) -> Result<SqlitePool, sqlx::Error> {
     let pool = SqlitePoolOptions::new().connect_with(options).await?;
 
     tracing::info!("Running database migrations");
-    sqlx::migrate!("src/server/migrations").run(&pool).await?;
+    sqlx::migrate!("src/migrations").run(&pool).await?;
     tracing::info!("Migrations complete");
 
     Ok(pool)
