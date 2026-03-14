@@ -1,6 +1,5 @@
 use dioxus::prelude::*;
 
-#[cfg(feature = "server")]
 use api::functions::upload::upload_map;
 
 #[component]
@@ -17,7 +16,6 @@ pub fn Upload() -> Element {
                 button {
                     class: "bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600",
                     onclick: move |_| {
-                        #[cfg(feature = "server")]
                         spawn(async move {
                             let result = upload_map("test_image".to_string()).await;
                             match result {
@@ -25,10 +23,6 @@ pub fn Upload() -> Element {
                                 Err(e) => *message.write() = format!("Error: {e}"),
                             }
                         });
-                        #[cfg(not(feature = "server"))]
-                        {
-                            *message.write() = "Server feature not enabled".to_string();
-                        }
                     },
                     "Test Server Function"
                 }
